@@ -120,6 +120,7 @@ final class RemoteRpc {
             default:
                 break;
         }
+        if ("Input.SendText".equals(method)) return sendText(p);
         if (method.startsWith("Input.")) return input(method);
         if (method.startsWith("Player.")) return player(method, p);
         throw new RpcParams.RpcException(RpcParams.METHOD_NOT_FOUND, "Method not found: " + method);
@@ -417,6 +418,37 @@ final class RemoteRpc {
         muted = target;
         server.broadcast("Application.OnVolumeChanged", new JSONObject().put("volume", volumePercent()).put("muted", muted));
         return muted;
+    }
+
+    // ------------------------------------------------------------------ text from the phone keyboard
+
+    /**
+     * Input.SendText: writes the phone's text into the TvEditText that has focus (browse or edit state, no OK needed)
+     * and commits it. Result {@code {"filled": true, "saved": bool, "field": "<hint>"}}; -32010 when no field has focus.
+     */
+    private Object sendText(JSONObject p) throws Exception {
+        if (!p.has("text")) throw new RpcParams.RpcException(RpcParams.INVALID_PARAMS, "text is required");
+        String raw = p.optString("text", "");
+        int end = raw.length();
+        while (end > 0 && (raw.charAt(end - 1) == '\n' || raw.charAt(end - 1) == '\r')) end--;
+        final String text = raw.substring(0, end);
+        if (text.length() > RpcParams.MAX_SEND_TEXT) throw new RpcParams.RpcException(RpcParams.INVALID_PARAMS, "text is too long");
+        return onMain(new Callable<Object>() {
+            @Override public Object call() throws Exception {
+                if (RemoteForeground.get() == null) {
+                    throw new RpcParams.RpcException(RpcParams.APP_NOT_FOREGROUND, "Silvra TV Legacy is not on screen");
+                }
+                TvEditText field = TvEditText.focusedField();
+                if (field == null) {
+                    android.widget.Toast.makeText(app, R.string.input_no_focus, android.widget.Toast.LENGTH_SHORT).show();
+                    throw new RpcParams.RpcException(RpcParams.NO_INPUT_FOCUSED, "No text field has focus");
+                }
+                boolean saved = field.fillFromRemote(text);
+                android.widget.Toast.makeText(app, saved ? R.string.input_filled_saved : R.string.input_filled, android.widget.Toast.LENGTH_SHORT).show();
+                CharSequence hint = field.getHint();
+                return new JSONObject().put("filled", true).put("saved", saved).put("field", hint != null ? hint.toString() : "");
+            }
+        });
     }
 
     // ------------------------------------------------------------------ directional navigation

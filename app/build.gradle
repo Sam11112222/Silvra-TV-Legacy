@@ -11,8 +11,8 @@ def hasReleaseKey = releaseSigning.getProperty('storeFile', '').trim() != ''
 
 // App version: bump both for every GitHub Release (the updater compares the tag with versionName; Android needs a
 // higher versionCode to install over the old app).
-def appVersionName = '2.0.0'
-def appVersionCode = 3
+def appVersionName = '2.0.1'
+def appVersionCode = 4
 
 // APK file name: Silvra-TV-Legacy-Android4.4-v<version>-release.apk (upload it as the GitHub Release asset).
 base { archivesName = "Silvra-TV-Legacy-Android4.4-v${appVersionName}" }

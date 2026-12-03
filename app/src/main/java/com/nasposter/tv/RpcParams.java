@@ -37,6 +37,10 @@ public final class RpcParams {
     public static final int FEATURE_DISABLED = -32006;
     public static final int STREAM_FAILED = -32007;
     public static final int BUSY = -32008;
+    /** Input.SendText while no text field on the TV has focus. */
+    public static final int NO_INPUT_FOCUSED = -32010;
+    /** Longest text Input.SendText accepts. */
+    public static final int MAX_SEND_TEXT = 4096;
 
     private static final int MAX_QUEUE = 500;
     private static final int MAX_INLINE_SUBTITLE = 1024 * 1024;

@@ -23,7 +23,7 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <EditText
+        <com.nasposter.tv.TvEditText
             android:id="@+id/search"
             style="@style/TvField"
             android:layout_width="0dp"

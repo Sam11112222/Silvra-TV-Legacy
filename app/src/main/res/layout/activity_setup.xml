@@ -31,22 +31,22 @@
 
         <!-- NAS (SMB): v1 baseline -->
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_host" />
-        <EditText android:id="@+id/host" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_host_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
+        <com.nasposter.tv.TvEditText android:id="@+id/host" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_host_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_share" />
-        <EditText android:id="@+id/share" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_share_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+        <com.nasposter.tv.TvEditText android:id="@+id/share" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_share_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_folder" />
-        <EditText android:id="@+id/folder" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_folder_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+        <com.nasposter.tv.TvEditText android:id="@+id/folder" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_folder_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_user" />
-        <EditText android:id="@+id/user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_user_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+        <com.nasposter.tv.TvEditText android:id="@+id/user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_user_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_password" />
-        <EditText android:id="@+id/password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
+        <com.nasposter.tv.TvEditText android:id="@+id/password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_domain" />
-        <EditText android:id="@+id/domain" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_domain_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+        <com.nasposter.tv.TvEditText android:id="@+id/domain" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_domain_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
         <!-- AList server: shown only while the AList toggle is on -->
         <LinearLayout
@@ -60,16 +60,16 @@
             <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/alist_intro" />
 
             <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_url" />
-            <EditText android:id="@+id/alist_url" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_url_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
+            <com.nasposter.tv.TvEditText android:id="@+id/alist_url" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_url_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
 
             <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_root" />
-            <EditText android:id="@+id/alist_root" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_root_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+            <com.nasposter.tv.TvEditText android:id="@+id/alist_root" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_root_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
             <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_user" />
-            <EditText android:id="@+id/alist_user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+            <com.nasposter.tv.TvEditText android:id="@+id/alist_user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
 
             <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_password" />
-            <EditText android:id="@+id/alist_password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
+            <com.nasposter.tv.TvEditText android:id="@+id/alist_password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
         </LinearLayout>
 
         <!-- Movie poster API (text info only) with the read-directory-config toggle -->
@@ -78,7 +78,7 @@
         <CheckBox android:id="@+id/t_poster_api" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_poster_api" />
 
         <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_tmdb_key" />
-        <EditText android:id="@+id/tmdb_key" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_tmdb_key_hint" android:imeOptions="actionDone|flagNoExtractUi" android:inputType="textNoSuggestions|textVisiblePassword" />
+        <com.nasposter.tv.TvEditText android:id="@+id/tmdb_key" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_tmdb_key_hint" android:imeOptions="actionDone|flagNoExtractUi" android:inputType="textNoSuggestions|textVisiblePassword" />
 
         <TextView android:id="@+id/tmdb_help" style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" />
 

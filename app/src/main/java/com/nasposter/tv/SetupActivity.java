@@ -55,6 +55,15 @@ public final class SetupActivity extends Activity {
         result = (TextView) findViewById(R.id.result);
         save = (Button) findViewById(R.id.save);
         tmdbKey = (EditText) findViewById(R.id.tmdb_key);
+        ((TvEditText) tmdbKey).setOnCommitListener(new TvEditText.OnCommitListener() {
+            @Override public void onCommit(TvEditText field, String text) {
+                NasConfig saved = NasConfig.load(SetupActivity.this);
+                if (text.trim().equals(saved.tmdbKey)) return;
+                saved.tmdbKey = text.trim();
+                saved.save(SetupActivity.this);
+                Toast.makeText(SetupActivity.this, R.string.input_saved, Toast.LENGTH_SHORT).show();
+            }
+        });
         alistSection = findViewById(R.id.alist_section);
         alistUrl = (EditText) findViewById(R.id.alist_url);
         alistRoot = (EditText) findViewById(R.id.alist_root);
