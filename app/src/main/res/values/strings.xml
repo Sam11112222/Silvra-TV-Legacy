@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Silvra TV Legacy</string>
+
+    <!-- Poster wall -->
+    <string name="search_hint">Search titles, years, genres…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_movies">Movies</string>
+    <string name="filter_movies_one">Movie</string>
+    <string name="filter_series">Series</string>
+    <string name="sort_recent">Newest</string>
+    <string name="sort_title">A–Z</string>
+    <string name="rescan">Rescan</string>
+    <string name="device">This TV</string>
+    <string name="settings">Settings</string>
+    <string name="status_counts">%1$d movies · %2$d series</string>
+    <string name="status_matches">%1$d matches</string>
+    <string name="badge_episodes">%1$d episodes</string>
+    <string name="empty_not_configured">No library connected yet.\nChoose “Settings” at the top to add your NAS shared folder.</string>
+    <string name="empty_scanning">Scanning your NAS for videos…</string>
+    <string name="empty_no_videos">No videos found in this folder.\nCheck the folder in “Settings”, then choose “Rescan”.</string>
+    <string name="empty_no_match">Nothing matches your search.</string>
+    <string name="scan_starting">Connecting to the NAS…</string>
+    <string name="scan_progress">Scanning: %1$d folders, %2$d titles · %3$s</string>
+    <string name="scan_failed">Scan failed: %1$s</string>
+
+    <!-- Detail -->
+    <string name="play">Play</string>
+    <string name="play_from_start">Start over</string>
+    <string name="resume_at">Resume %1$s at %2$s</string>
+    <string name="episodes_label">Episodes</string>
+    <string name="files_label">Files</string>
+    <string name="watched_to">Stopped at %1$s</string>
+
+    <!-- Compatibility check -->
+    <string name="checking">Checking whether this TV can play the file…</string>
+    <string name="verdict_warn_title">This file may not play properly</string>
+    <string name="verdict_block_title">This TV probably cannot play this file</string>
+    <string name="verdict_unknown_title">Could not check this file</string>
+    <string name="play_anyway">Play anyway</string>
+    <string name="try_anyway">Try anyway</string>
+    <string name="issue_container_unreadable">The TV cannot open %1$s files. Converting it to MP4 (H.264 + AAC) will make it playable.</string>
+    <string name="issue_probe_failed">The file took too long to analyse (slow network or a very large file). It may still play.</string>
+    <string name="issue_no_video">The TV found no video track it can read. Usually this means the video codec is unsupported (for example H.265 inside MKV on Android 4.4), so you would get a black screen.</string>
+    <string name="issue_video_no_decoder">The video is %1$s, and this TV has no decoder for it. Expect a black screen or an error.</string>
+    <string name="issue_video_profile">The video is %1$s %2$s. This TV\'s decoder does not support that profile, so expect a black screen, artefacts or an error.</string>
+    <string name="issue_video_too_large">The video is %2$s, but this TV\'s %1$s decoder handles at most %3$s. It may stutter or fail.</string>
+    <string name="issue_video_too_large_unknown">The video is %2$s (%1$s). This TV does not say how large a video it can decode, and older TVs often fail above 1920x1080.</string>
+    <string name="issue_video_level">The video uses %1$s level %2$s, above this TV\'s maximum (%3$s). It may stutter.</string>
+    <string name="issue_video_software">This TV decodes %1$s only in software, so %2$s will probably stutter.</string>
+    <string name="issue_no_audio">The TV cannot read any audio track in this file, so it will most likely play WITHOUT SOUND. (Common with DTS, AC3 or TrueHD audio inside MKV files.)</string>
+    <string name="issue_audio_no_decoder">The audio is %1$s, which this TV cannot decode, so the video will play WITHOUT SOUND.</string>
+    <string name="issue_audio_switched">The default audio track (%1$s) is not supported, so audio track %2$s (%3$s) is used instead.</string>
+    <string name="issue_high_bitrate">The bitrate is very high (about %1$s Mbit/s). Over Wi-Fi it may pause to buffer. A wired network helps.</string>
+    <string name="proxy_failed">Could not start the local streaming service: %1$s</string>
+
+    <!-- Player -->
+    <string name="player_hint">OK pause · ◀ ▶ seek · ▼ audio · MENU subtitles</string>
+    <string name="loading">Loading…</string>
+    <string name="paused">Paused</string>
+    <string name="resumed_from">Resuming from %1$s</string>
+    <string name="audio_track_n">Audio %1$d</string>
+    <string name="audio_pick">Audio track</string>
+    <string name="audio_none">No audio track</string>
+    <string name="audio_only_one">Only one audio track</string>
+    <string name="audio_hint">▼ change audio</string>
+    <string name="audio_switch_failed">Could not switch the audio track</string>
+    <string name="play_failed_title">Playback failed</string>
+    <string name="err_unsupported">The TV does not support this file\'s format or codec.</string>
+    <string name="err_malformed">The file looks damaged or incomplete.</string>
+    <string name="err_io">Lost the connection to the NAS while reading the file.</string>
+    <string name="err_timeout">The NAS did not respond in time.</string>
+    <string name="err_server_died">The TV\'s media service crashed. Try again, or restart the TV.</string>
+    <string name="err_generic">The TV\'s player could not play this file.</string>
+
+    <!-- Setup -->
+    <string name="setup_title">Settings</string>
+    <string name="setup_intro">Enter the Windows / SMB shared folder that holds your videos. The TV and the NAS must be on the same network.</string>
+    <string name="setup_host">NAS address</string>
+    <string name="setup_host_hint">e.g. 192.168.1.20 or NAS</string>
+    <string name="setup_share">Shared folder</string>
+    <string name="setup_share_hint">e.g. Movies or video</string>
+    <string name="setup_folder">Sub-folder (optional)</string>
+    <string name="setup_folder_hint">e.g. Films/2026</string>
+    <string name="setup_user">Username (leave empty for guest)</string>
+    <string name="setup_user_hint">NAS account name</string>
+    <string name="setup_password">Password</string>
+    <string name="setup_domain">Workgroup / domain (optional)</string>
+    <string name="setup_domain_hint">usually empty or WORKGROUP</string>
+    <string name="setup_save">Test and save</string>
+    <string name="setup_missing">Enter at least the NAS address and the shared folder.</string>
+    <string name="setup_testing">Connecting to %1$s…</string>
+    <string name="setup_ok">Connected. %1$d items in the folder.</string>
+    <string name="setup_not_found">Connected, but that folder does not exist.</string>
+    <string name="setup_not_folder">That path is a file, not a folder.</string>
+    <string name="setup_err_login">The NAS rejected the username or password.\n%1$s</string>
+    <string name="setup_err_share">The NAS has no shared folder with that name.\n%1$s</string>
+    <string name="setup_err_host">Could not reach the NAS. Check the address and that SMB file sharing is enabled.\n%1$s</string>
+    <string name="setup_err_generic">Connection failed: %1$s</string>
+
+    <!-- Device info -->
+    <string name="device_title">This TV</string>
+    <string name="device_section_tv">Hardware</string>
+    <string name="device_section_formats">Can it play…</string>
+    <string name="device_section_decoders">All decoders</string>
+    <string name="device_model">Model</string>
+    <string name="device_android">Android</string>
+    <string name="device_chip">Chip</string>
+    <string name="device_cpu">CPU</string>
+    <string name="device_ram">Memory</string>
+    <string name="device_app_heap">app limit %1$d MB</string>
+    <string name="device_display">Display</string>
+    <string name="caps_hw">hardware</string>
+    <string name="caps_sw">software</string>
+    <string name="caps_up_to">up to %1$s (level %2$s)</string>
+    <string name="caps_no">No</string>
+    <string name="caps_yes_hw">Yes (hardware)</string>
+    <string name="caps_yes_sw">Yes (software only)</string>
+
+    <!-- Movie info (TMDB) -->
+    <string name="meta_progress">Getting movie info %1$d/%2$d · %3$s</string>
+    <string name="meta_done">Movie info: %1$d matched, %2$d not found</string>
+    <string name="meta_failed">%1$d failed (retried next start)</string>
+    <string name="meta_no_key">To show movie info, add a free TMDB API key in “Settings”, put it in tmdb_key.txt in the .nasposter folder on the NAS, or turn on “Read directory config”.</string>
+    <string name="meta_bad_key">TMDB rejected the API key. Check it in “Settings”.</string>
+    <string name="meta_offline">Could not reach TMDB (%1$s). Movie info will be fetched at the next start.</string>
+    <string name="setup_meta_title">Movie poster API</string>
+    <string name="setup_tmdb_key">TMDB API key (optional)</string>
+    <string name="setup_tmdb_key_hint">API key or read access token</string>
+    <string name="setup_tmdb_help">Get a free key at themoviedb.org → Settings → API. You can also save it as tmdb_key.txt in the %1$s folder of your video folder. The TV only shows text info (title, year, plot, rating); it never downloads posters or writes anything to the NAS. Posters already in the folder (poster.jpg, folder.jpg…) are shown; otherwise a placeholder.</string>
+    <string name="setup_tmdb_bad_key">TMDB rejected this API key. Check it, or leave the field empty.</string>
+    <string name="setup_tmdb_unreachable">Saved. TMDB is not reachable right now (%1$s); movie info will be fetched later.</string>
+    <string name="rematch">Fix info</string>
+    <string name="rematch_title">Find the right title</string>
+    <string name="rematch_hint">Search TMDB by name. Use the original title if the result is wrong.</string>
+    <string name="rematch_search">Search</string>
+    <string name="rematch_searching">Searching TMDB…</string>
+    <string name="rematch_none">Nothing found for “%1$s”.</string>
+    <string name="rematch_pick">Choose the right one</string>
+    <string name="rematch_saving">Getting movie info…</string>
+
+    <!-- Settings -->
+    <string name="setup_missing_any">Enter the NAS address and shared folder, or the AList server address.</string>
+    <string name="toggle_poster_api">Poster API: look up movie info online (text only, off by default)</string>
+    <string name="toggle_read_config">Read directory config (silvra-library.json in the movie folder)</string>
+    <string name="toggle_read_config_note">Uses the API settings and episode details the Silvra phone app saved in the movie folder. If the file is missing or damaged, the folder is simply scanned again. The TV never changes the file.</string>
+    <string name="toggles_title">Features and compatibility</string>
+    <string name="toggles_intro">All of these are off after installing. A feature that is off does not start or load anything.</string>
+    <string name="toggle_alist">AList server (browse your own AList, read only)</string>
+    <string name="toggle_remote">Phone remote control (Silvra app, Kore-style)</string>
+    <string name="toggle_ffmpeg">FFmpeg software audio decoding (DTS, TrueHD, AC3, E-AC3…)</string>
+    <string name="toggle_swvideo">Forced software video decoding</string>
+    <string name="toggle_engine_note">Either option plays videos with the built-in software decoder instead of the TV\'s own player. Surround sound is mixed down to stereo with balanced loudness and clearer dialogue. Software video decoding needs a fast TV.</string>
+    <string name="remote_status">Listening on %1$s · %2$d paired phone(s)</string>
+    <string name="remote_forget">Forget paired phones</string>
+    <string name="remote_forgotten">Paired phones removed</string>
+
+    <!-- AList -->
+    <string name="alist_title">AList server</string>
+    <string name="alist_intro">Your own AList server. Cloud drives (such as 123Pan) mounted in AList appear as folders. Read only: the TV never changes anything there.</string>
+    <string name="alist_url">AList address</string>
+    <string name="alist_url_hint">e.g. http://192.168.1.10:5244</string>
+    <string name="alist_root">Movie folder in AList (optional)</string>
+    <string name="alist_root_hint">e.g. /Movies</string>
+    <string name="alist_user">AList username (leave empty for guest)</string>
+    <string name="alist_test_failed">AList: %1$s</string>
+    <string name="alist_err_not_found">That folder or file does not exist on the AList server.</string>
+    <string name="alist_err_rate_limit">The cloud drive is limiting requests right now. Try again in a minute.</string>
+    <string name="alist_err_forbidden">AList does not allow access to this folder (permission or read-only restriction).</string>
+    <string name="alist_err_auth">AList rejected the username or password.</string>
+    <string name="alist_err_bad_response">The AList server sent an unexpected answer.</string>
+    <string name="alist_err_network">Could not reach the AList server. Check the address and the network.</string>
+    <string name="alist_err_server">AList reported a problem: %1$s</string>
+
+    <!-- Player -->
+    <string name="subtitle_pick">Subtitles</string>
+    <string name="subtitle_off">Off</string>
+    <string name="err_vlc">The software decoder could not play this file.</string>
+    <string name="err_vlc_load">The software decoder could not be started on this TV. Turn off the software decoding options in Settings to use the TV\'s own player.</string>
+    <string name="remote_open_failed">Could not open the video sent from the phone: %1$s</string>
+
+    <!-- Remote pairing -->
+    <string name="remote_pair_title">Pair a phone</string>
+    <string name="remote_pair_message">Enter this code in the Silvra app on %1$s.</string>
+    <string name="remote_pair_unknown_phone">your phone</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_developer">Developer: Sam (Sam1112220)</string>
+    <string name="about_blog">Personal Blog: %1$s</string>
+    <string name="about_bilibili">Bilibili Homepage: %1$s\n%2$s</string>
+    <string name="about_bilibili_label">Sam1112220的个人空间 - 哔哩哔哩</string>
+    <string name="about_no_browser">No browser is installed. Address: %1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_current">Current version: v%1$s</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_found_title">New version v%1$s</string>
+    <string name="update_notes">Release notes</string>
+    <string name="update_no_notes">No release notes.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_downloading_plain">Downloading update…</string>
+    <string name="update_progress_detail">%1$s of %2$s · %3$s/s</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="update_up_to_date_title">No update available</string>
+    <string name="update_up_to_date">You are on the latest version (v%1$s).</string>
+    <string name="update_ok">OK</string>
+    <string name="update_failed_title">Update failed</string>
+    <string name="update_retry">Retry</string>
+    <string name="update_close">Close</string>
+    <string name="update_ready_title">Update downloaded</string>
+    <string name="update_ready_text">v%1$s is ready to install.</string>
+    <string name="update_install">Install</string>
+    <string name="update_permission_title">Allow installing updates</string>
+    <string name="update_permission_text">To install the update, allow “%1$s” to install unknown apps in the settings that just opened, then come back.</string>
+    <string name="update_permission_missing">This device has no settings screen for this. Allow unknown sources for “%1$s” in the system security settings, then try again.</string>
+    <string name="update_permission_open">Open settings</string>
+    <string name="update_err_network">Could not reach GitHub. Check the network connection and try again.</string>
+    <string name="update_err_timeout">GitHub did not answer in time. Please try again later.</string>
+    <string name="update_err_not_found">No published release was found for this app yet.</string>
+    <string name="update_err_rate_limit">GitHub’s request limit was reached. Please try again in about an hour.</string>
+    <string name="update_err_no_apk">This release has no APK file to download.</string>
+    <string name="update_err_http">The server returned an error (HTTP %1$d).</string>
+    <string name="update_err_storage">Not enough storage space to save the update.</string>
+    <string name="update_err_incomplete">The download is incomplete or damaged. Please try again.</string>
+    <string name="update_err_wrong_package">The downloaded file is not an update for this app.</string>
+    <string name="update_err_not_newer">The downloaded package does not have a higher version code than the installed app, so Android cannot install it.</string>
+    <string name="update_err_install">The system installer could not be opened.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF101318</color>
+    <color name="bg_raised">#FF1A1F27</color>
+    <color name="bg_field">#FF252B35</color>
+    <color name="text_primary">#FFF2F4F7</color>
+    <color name="text_secondary">#FFA4ACB9</color>
+    <color name="accent">#FF3D8BFF</color>
+    <color name="accent_dim">#663D8BFF</color>
+    <color name="ok">#FF3FB950</color>
+    <color name="warn">#FFE3A008</color>
+    <color name="bad">#FFF85149</color>
+    <color name="overlay">#CC000000</color>
+</resources>

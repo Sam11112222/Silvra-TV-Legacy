@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "minReaderVersion": 1,
+  "folders": {
+    "Movies/Inception (2010)": {
+      "year": 2010,
+      "kind": "movie",
+      "originalTitle": "Inception",
+      "files": {"Inception.2010.mkv": {
+        "special": false,
+        "displayTitle": "盗梦空间",
+        "size": 7,
+        "year": 2010,
+        "recognized": true,
+        "season": null,
+        "episode": null
+      }},
+      "title": "盗梦空间"
+    },
+    "Shows/漫长的季节": {
+      "year": 2023,
+      "kind": "series",
+      "files": {
+        "漫长的季节.特别篇.mkv": {
+          "special": true,
+          "specialLabel": "特别篇",
+          "displayTitle": "漫长的季节",
+          "size": 50,
+          "recognized": true,
+          "season": 0,
+          "episode": null
+        },
+        "漫长的季节.S01E01.mkv": {
+          "special": false,
+          "displayTitle": "漫长的季节",
+          "size": 100,
+          "recognized": true,
+          "season": 1,
+          "episode": 1
+        },
+        "random.mkv": {
+          "special": false,
+          "displayTitle": "random.mkv",
+          "size": 10,
+          "recognized": false,
+          "season": null,
+          "episode": null
+        }
+      },
+      "title": "漫长的季节",
+      "poster": "poster.jpg",
+      "updatedAt": "2026-11-24T00:00:00Z"
+    }
+  },
+  "format": "silvra-library",
+  "generator": {
+    "app": "Silvra",
+    "version": "1.0.0",
+    "device": "test"
+  },
+  "api": {
+    "subtitles": {
+      "preferredLanguages": [
+        "zh-Hans",
+        "zh-Hant",
+        "en"
+      ],
+      "opensubtitles": {"apiKey": ""},
+      "assrt": {"token": ""}
+    },
+    "ai": {
+      "baseUrl": "",
+      "apiKey": "AI",
+      "model": ""
+    },
+    "poster": {
+      "baseUrl": "https://api.themoviedb.org/3",
+      "apiKey": "KEY",
+      "provider": "tmdb",
+      "imageBaseUrl": "https://image.tmdb.org/t/p/",
+      "language": "zh-CN"
+    }
+  },
+  "updatedAt": "2026-11-24T19:18:03.517556800Z"
+}

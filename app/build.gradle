@@ -1,0 +1,117 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from keystore.properties (gitignored, see keystore.properties.example). Without that file a
+// release build falls back to the debug key, so a fresh clone still builds; published updates must use the release key.
+def releaseSigning = new Properties()
+def releaseSigningFile = rootProject.file('keystore.properties')
+if (releaseSigningFile.isFile()) releaseSigningFile.withInputStream { releaseSigning.load(it) }
+def hasReleaseKey = releaseSigning.getProperty('storeFile', '').trim() != ''
+
+// App version: bump both for every GitHub Release (the updater compares the tag with versionName; Android needs a
+// higher versionCode to install over the old app).
+def appVersionName = '2.0.0'
+def appVersionCode = 3
+
+// APK file name: Silvra-TV-Legacy-Android4.4-v<version>-release.apk (upload it as the GitHub Release asset).
+base { archivesName = "Silvra-TV-Legacy-Android4.4-v${appVersionName}" }
+
+android {
+    namespace 'com.nasposter.tv'          // v1 Java package kept (incremental upgrade)
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'xyz.sam1112220.silvra.tv.legacy'
+        minSdk 19          // Android 4.4 KitKat TVs
+        targetSdk 34
+        versionCode appVersionCode
+        versionName appVersionName
+        multiDexEnabled true
+        ndk {
+            // LibVLC ships prebuilt native libraries; Android 4.4 TVs are 32-bit ARM.
+            abiFilters 'armeabi-v7a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKey) {
+                storeFile file(releaseSigning.getProperty('storeFile'))
+                storePassword releaseSigning.getProperty('storePassword')
+                keyAlias releaseSigning.getProperty('keyAlias')
+                keyPassword releaseSigning.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true     // version name for the About section and the User-Agent
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+        encoding 'UTF-8'
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',
+                         'META-INF/BCKEY.*', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*',
+                         'module-info.class']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// Android 7+ treats values-zh as Simplified script, so Traditional-Chinese locales (TW/HK/MO) would fall back to
+// English. Generate those folders from values-zh at build time; values-zh stays the single source of truth.
+def zhVariantsDir = file("$buildDir/generated/res/zhVariants")
+def copyZhVariants = tasks.register('copyZhVariants') {
+    def source = file('src/main/res/values-zh/strings.xml')
+    inputs.file(source)
+    outputs.dir(zhVariantsDir)
+    doLast {
+        ['values-zh-rTW', 'values-zh-rHK', 'values-zh-rMO'].each { d ->
+            copy {
+                from source
+                into new File(zhVariantsDir, d)
+            }
+        }
+    }
+}
+android.sourceSets.main.res.srcDir(zhVariantsDir)
+preBuild.dependsOn(copyZhVariants)
+
+dependencies {
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.10'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    // FileProvider for the in-app updater on Android 7+ (1.12.x is the last androidx.core line for API 19).
+    implementation 'androidx.core:core:1.12.0'
+    // AList client and HTTP(S) streaming: the 3.12.x line is the OkHttp branch that supports Android 4.x.
+    implementation 'com.squareup.okhttp3:okhttp:3.12.13'
+    // Remote-control receiver (HTTP JSON-RPC + WebSocket), pure Java, runs on API 19.
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    implementation 'org.nanohttpd:nanohttpd-websocket:2.3.1'
+    // Software decoding engine (prebuilt FFmpeg inside LibVLC; AAR minSdk 17). Loaded only when a software toggle is on.
+    implementation 'org.videolan.android:libvlc-all:3.6.5'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'   // real org.json for JVM tests (android.jar only has stubs)
+}

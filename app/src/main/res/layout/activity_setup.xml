@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="560dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingBottom="30dp"
+        android:paddingTop="26dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/setup_title"
+            android:textColor="@color/text_primary"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/setup_intro"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- NAS (SMB): v1 baseline -->
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_host" />
+        <EditText android:id="@+id/host" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_host_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_share" />
+        <EditText android:id="@+id/share" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_share_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_folder" />
+        <EditText android:id="@+id/folder" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_folder_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_user" />
+        <EditText android:id="@+id/user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_user_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_password" />
+        <EditText android:id="@+id/password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_domain" />
+        <EditText android:id="@+id/domain" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_domain_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+        <!-- AList server: shown only while the AList toggle is on -->
+        <LinearLayout
+            android:id="@+id/alist_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_title" />
+            <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/alist_intro" />
+
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_url" />
+            <EditText android:id="@+id/alist_url" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_url_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textUri" />
+
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_root" />
+            <EditText android:id="@+id/alist_root" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/alist_root_hint" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alist_user" />
+            <EditText android:id="@+id/alist_user" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="text" />
+
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_password" />
+            <EditText android:id="@+id/alist_password" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext|flagNoExtractUi" android:inputType="textPassword" />
+        </LinearLayout>
+
+        <!-- Movie poster API (text info only) with the read-directory-config toggle -->
+        <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_meta_title" />
+
+        <CheckBox android:id="@+id/t_poster_api" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_poster_api" />
+
+        <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_tmdb_key" />
+        <EditText android:id="@+id/tmdb_key" style="@style/TvField" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/setup_tmdb_key_hint" android:imeOptions="actionDone|flagNoExtractUi" android:inputType="textNoSuggestions|textVisiblePassword" />
+
+        <TextView android:id="@+id/tmdb_help" style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <CheckBox android:id="@+id/t_read_config" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/toggle_read_config" />
+        <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_read_config_note" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/save" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_save" />
+            <Button android:id="@+id/cancel" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="@android:string/cancel" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+
+        <!-- Feature and compatibility toggles: all off on a fresh install, applied immediately -->
+        <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/toggles_title" />
+        <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggles_intro" />
+
+        <CheckBox android:id="@+id/t_alist" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_alist" />
+
+        <CheckBox android:id="@+id/t_remote" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_remote" />
+        <TextView android:id="@+id/remote_status" style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+        <Button android:id="@+id/forget_paired" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/remote_forget" android:textSize="15sp" android:visibility="gone" />
+
+        <CheckBox android:id="@+id/t_ffmpeg" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_ffmpeg" />
+        <CheckBox android:id="@+id/t_swvideo" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_swvideo" />
+        <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_engine_note" />
+
+        <!-- About: plain text, no images -->
+        <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/about_title" />
+        <TextView android:id="@+id/about_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_primary" android:textSize="16sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/about_developer" android:textColor="@color/text_primary" android:textSize="15sp" />
+        <TextView android:id="@+id/about_blog" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:textSize="15sp" />
+        <TextView android:id="@+id/about_bilibili" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:textSize="15sp" />
+        <TextView android:id="@+id/about_update" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>
