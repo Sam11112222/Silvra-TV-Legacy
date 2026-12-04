@@ -23,6 +23,7 @@ loads and initialises nothing (no threads, sockets, mDNS, TLS setup or native li
 | Phone remote control | Kore-style receiver: mDNS `_silvra-remote._tcp`, HTTP JSON-RPC `POST /jsonrpc` and WebSocket `/jsonrpc/ws` on port 47800 (47801–47809 if busy). Pairing with a 6-digit code. |
 | FFmpeg software audio decoding | Plays through LibVLC: DTS, DTS-HD MA, TrueHD, AC3, E-AC3, MLP, FLAC, Opus decoded in software, downmixed to stereo with `normvol` loudness levelling and a speech-band equalizer for dialogue. |
 | Forced software video decoding | Plays through LibVLC with hardware decoding off (MPEG-2, VC-1, Hi10P…). |
+| Multi-threaded download acceleration | Settings → Multi-threaded playback acceleration. AList and phone-pushed HTTP/HTTPS videos are fetched over 1–32 independent connections (TLS 1.2) and handed to the player in order; 512 KB–1 MB chunks, read-ahead capped at 8–16 MB; servers without range support are relayed as one stream as before. Thread count via − / + or preset buttons. SMB is skipped. |
 
 **Removed from v1:** downloading missing posters from TMDB and writing posters / `index.json` back to the NAS
 (the v1 crash source). The TV is strictly read-only towards SMB and AList.

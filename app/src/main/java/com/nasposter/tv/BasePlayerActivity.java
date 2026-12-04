@@ -43,6 +43,8 @@ public abstract class BasePlayerActivity extends Activity implements RemoteBridg
     protected final Handler h = new Handler();
 
     protected String fileKey;
+    /** Local proxy address being played (its accelerated download is released when the player closes). */
+    private String playUrl;
     protected String itemId;
     protected int audioIndex;
     protected boolean prepared;
@@ -161,6 +163,7 @@ public abstract class BasePlayerActivity extends Activity implements RemoteBridg
         ((TextView) findViewById(R.id.ptitle)).setText(title);
         RemoteBridge.attach(this);
         loadExternalSubtitles();
+        playUrl = url;
         engineOpen(url);
         showOverlay();
     }
@@ -224,6 +227,7 @@ public abstract class BasePlayerActivity extends Activity implements RemoteBridg
         } catch (Throwable ignored) {
             // releasing a broken player must never crash the app
         }
+        StreamProxy.stopAccel(playUrl);
         super.onDestroy();
     }
 

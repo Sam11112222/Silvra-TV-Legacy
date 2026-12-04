@@ -117,6 +117,35 @@
         <CheckBox android:id="@+id/t_swvideo" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_swvideo" />
         <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/toggle_engine_note" />
 
+        <!-- 多线程播放加速: off on a fresh install; the stepper and presets are plain D-pad buttons -->
+        <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/accel_title" />
+        <CheckBox android:id="@+id/t_accel" style="@style/TvCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/accel_switch" />
+        <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/accel_switch_note" />
+        <LinearLayout
+            android:id="@+id/accel_options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/accel_threads" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <Button android:id="@+id/accel_minus" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="72dp" android:text="@string/accel_minus" android:contentDescription="@string/accel_fewer" />
+                <TextView android:id="@+id/accel_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="150dp" android:gravity="center" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold" />
+                <Button android:id="@+id/accel_plus" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="72dp" android:text="@string/accel_plus" android:contentDescription="@string/accel_more" />
+            </LinearLayout>
+            <TextView android:id="@+id/accel_plan" style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView style="@style/TvLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/accel_presets" />
+            <LinearLayout android:id="@+id/accel_presets" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                <Button android:id="@+id/accel_p2" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="72dp" android:tag="2" android:textSize="16sp" />
+                <Button android:id="@+id/accel_p4" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:minWidth="72dp" android:tag="4" android:textSize="16sp" />
+                <Button android:id="@+id/accel_p8" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:minWidth="72dp" android:tag="8" android:textSize="16sp" />
+                <Button android:id="@+id/accel_p12" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:minWidth="72dp" android:tag="12" android:textSize="16sp" />
+                <Button android:id="@+id/accel_p16" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:minWidth="72dp" android:tag="16" android:textSize="16sp" />
+                <Button android:id="@+id/accel_p32" style="@style/TvButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:minWidth="72dp" android:tag="32" android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView style="@style/TvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/accel_note" />
+
         <!-- About: plain text, no images -->
         <TextView style="@style/TvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/about_title" />
         <TextView android:id="@+id/about_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_primary" android:textSize="16sp" />

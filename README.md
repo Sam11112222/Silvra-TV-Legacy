@@ -19,6 +19,7 @@
 | 手机遥控 | Kore 风格的接收端：mDNS `_silvra-remote._tcp`、HTTP JSON-RPC `POST /jsonrpc` 与 WebSocket `/jsonrpc/ws`，端口 47800（被占用时依次尝试 47801–47809），使用 6 位配对码配对。 |
 | FFmpeg 软件音频解码 | 通过 LibVLC 播放：软件解码 DTS、DTS-HD MA、TrueHD、AC3、E-AC3、MLP、FLAC、Opus，缩混为立体声，并用 `normvol` 响度均衡和语音频段均衡器增强对白。 |
 | 强制软件视频解码 | 通过 LibVLC 播放，关闭硬件解码（MPEG-2、VC-1、Hi10P 等）。 |
+| 多线程下载加速 | 设置 → 多线程播放加速。AList 与手机推送的 HTTP/HTTPS 在线视频用 1–32 个独立连接（TLS 1.2）分段并发拉取，按顺序交给播放器；分块 512 KB–1 MB，预读缓冲最多 8–16 MB；服务器不支持分段时照常单线程转发。用 − / + 或常用值按钮调整线程数。SMB 自动跳过。 |
 
 **相对 v1 移除的功能：** 从 TMDB 下载缺失的海报，以及把海报 / `index.json` 写回 NAS（v1 崩溃的根源）。电视对 SMB 和 AList 严格只读。
 

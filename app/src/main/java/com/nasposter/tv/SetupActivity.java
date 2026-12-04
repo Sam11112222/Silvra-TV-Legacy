@@ -7,6 +7,7 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -95,6 +96,7 @@ public final class SetupActivity extends Activity {
                 getString(R.string.setup_tmdb_help, MetadataStore.FOLDER) + "\n\n" + Tmdb.ATTRIBUTION);
 
         bindToggles();
+        bindAccel();
         bindAbout();
 
         save.setOnClickListener(new View.OnClickListener() {
@@ -175,6 +177,55 @@ public final class SetupActivity extends Activity {
         remote.setOnCheckedChangeListener(l);
         ffmpeg.setOnCheckedChangeListener(l);
         swVideo.setOnCheckedChangeListener(l);
+    }
+
+    // ------------------------------------------------------------------ 多线程播放加速
+
+    /** Master toggle, then (when on) a − / + stepper (1-32) and preset buttons; every change is saved at once. */
+    private void bindAccel() {
+        final CheckBox toggle = (CheckBox) findViewById(R.id.t_accel);
+        final View options = findViewById(R.id.accel_options);
+        final ViewGroup presets = (ViewGroup) findViewById(R.id.accel_presets);
+        toggle.setChecked(Features.isOn(this, Features.ACCEL));
+        options.setVisibility(toggle.isChecked() ? View.VISIBLE : View.GONE);
+        toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean on) {
+                Features.set(SetupActivity.this, Features.ACCEL, on);
+                options.setVisibility(on ? View.VISIBLE : View.GONE);
+            }
+        });
+        View.OnClickListener step = new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                int n = Features.accelThreads(SetupActivity.this) + (v.getId() == R.id.accel_plus ? 1 : -1);
+                Features.setAccelThreads(SetupActivity.this, n);
+                showAccel(presets);
+            }
+        };
+        findViewById(R.id.accel_minus).setOnClickListener(step);
+        findViewById(R.id.accel_plus).setOnClickListener(step);
+        View.OnClickListener pick = new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Features.setAccelThreads(SetupActivity.this, Integer.parseInt(String.valueOf(v.getTag())));
+                showAccel(presets);
+            }
+        };
+        for (int i = 0; i < presets.getChildCount(); i++) presets.getChildAt(i).setOnClickListener(pick);
+        showAccel(presets);
+    }
+
+    private void showAccel(ViewGroup presets) {
+        int n = Features.accelThreads(this);
+        ((TextView) findViewById(R.id.accel_value)).setText(getString(R.string.accel_threads_value, n));
+        MultiRangeFetcher.Plan plan = MultiRangeFetcher.plan(n, MultiRangeFetcher.memoryCap(Runtime.getRuntime().maxMemory()));
+        String chunk = plan.chunkBytes >= (1 << 20) ? (plan.chunkBytes >> 20) + " MB" : (plan.chunkBytes >> 10) + " KB";
+        ((TextView) findViewById(R.id.accel_plan)).setText(getString(R.string.accel_plan, chunk, plan.parallel, (int) (plan.windowBytes() >> 20)));
+        for (int i = 0; i < presets.getChildCount(); i++) {
+            Button b = (Button) presets.getChildAt(i);
+            String value = String.valueOf(b.getTag());
+            boolean selected = value.equals(String.valueOf(n));
+            b.setText(selected ? getString(R.string.accel_preset_selected, value) : value);
+            b.setSelected(selected);
+        }
     }
 
     private void updateRemoteStatus() {

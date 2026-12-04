@@ -26,6 +26,9 @@ public final class Features {
     public static final String FFMPEG_AUDIO = "ffmpeg_audio";
     /** Force software video decoding through the LibVLC engine. */
     public static final String SOFTWARE_VIDEO = "software_video";
+    /** 多线程下载加速: online http(s) / AList videos fetched over several connections ({@link MultiRangeFetcher}). */
+    public static final String ACCEL = "accel";
+    private static final String ACCEL_THREADS = "accel_threads";
 
     private Features() {}
 
@@ -39,6 +42,26 @@ public final class Features {
 
     public static void set(Context c, String key, boolean on) {
         prefs(c).edit().putBoolean(key, on).apply();
+    }
+
+    /** 并发线程数 (1-32) used while {@link #ACCEL} is on. */
+    public static int accelThreads(Context c) {
+        int n;
+        try {
+            n = prefs(c).getInt(ACCEL_THREADS, MultiRangeFetcher.DEFAULT_THREADS);
+        } catch (Throwable t) {
+            n = MultiRangeFetcher.DEFAULT_THREADS;
+        }
+        return Math.max(MultiRangeFetcher.MIN_THREADS, Math.min(MultiRangeFetcher.MAX_THREADS, n));
+    }
+
+    public static void setAccelThreads(Context c, int n) {
+        prefs(c).edit().putInt(ACCEL_THREADS, Math.max(MultiRangeFetcher.MIN_THREADS, Math.min(MultiRangeFetcher.MAX_THREADS, n))).apply();
+    }
+
+    /** Connections for online playback: 0 while acceleration is off (one plain stream, as before). */
+    public static int accelThreadCount(Context c) {
+        return isOn(c, ACCEL) ? accelThreads(c) : 0;
     }
 
     /** True when playback should use the LibVLC software engine instead of the TV's own player. */

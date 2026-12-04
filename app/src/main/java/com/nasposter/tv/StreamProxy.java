@@ -36,6 +36,9 @@ import jcifs.smb.SmbRandomAccessFile;
  * Besides {@code smb://} files (v1) it can relay {@code alist:} files and plain http(s) streams pushed from the phone.
  * Those go through OkHttp with TLS 1.2 and keep any required request headers, which {@code VideoView} cannot send
  * on Android 4.4. That code runs only when such a URL is actually played.
+ * <p>
+ * With 多线程下载加速 on, those online streams are fetched over several connections by {@link MultiRangeFetcher}
+ * (falling back to the plain relay when the server cannot serve ranges); SMB is never touched by it.
  */
 public final class StreamProxy {
 
@@ -72,6 +75,8 @@ public final class StreamProxy {
     /** Tokens of streams pushed from the phone; only the most recent ones are kept (they may carry credentials). */
     private final java.util.LinkedList<String> pushedTokens = new java.util.LinkedList<>();
     private static final int MAX_PUSHED = 8;
+    /** Multi-connection engine, created the first time an accelerated stream is played. */
+    private MultiRangeFetcher accel;
 
     public static synchronized StreamProxy get() throws IOException {
         if (instance == null) instance = new StreamProxy();
@@ -139,6 +144,35 @@ public final class StreamProxy {
         return "http://127.0.0.1:" + server.getLocalPort() + "/v/" + token + "/" + enc;
     }
 
+    private synchronized MultiRangeFetcher accel(Context c) {
+        if (accel == null) accel = new MultiRangeFetcher(HttpClients.get(c), Net.userAgent());
+        return accel;
+    }
+
+    /**
+     * The player of {@code localUrl} closed: its accelerated download window (if any) is cancelled and its buffer freed
+     * as soon as its connection is quiet. Returns at once; does nothing if the proxy or the engine never started.
+     */
+    public static void stopAccel(String localUrl) {
+        final StreamProxy p;
+        synchronized (StreamProxy.class) { p = instance; }
+        if (p == null || localUrl == null) return;
+        final MultiRangeFetcher engine;
+        synchronized (p) { engine = p.accel; }
+        if (engine == null) return;
+        int at = localUrl.indexOf("/v/");
+        if (at < 0) return;
+        int end = localUrl.indexOf('/', at + 3);
+        final String token = end > 0 ? localUrl.substring(at + 3, end) : localUrl.substring(at + 3);
+        Target t = p.tokens.get(token);
+        final String key = t == null ? null : t.url;
+        try {
+            p.pool.execute(new Runnable() {
+                @Override public void run() { engine.release(token, key, 60000); }
+            });
+        } catch (java.util.concurrent.RejectedExecutionException ignored) { }
+    }
+
     /** Forget cached file lengths (after a rescan). */
     public void clearCache() {
         lengths.clear();
@@ -180,9 +214,10 @@ public final class StreamProxy {
             boolean head = parts[0].equalsIgnoreCase("HEAD");
             String path = parts[1];
             Target target = null;
+            String token = null;
             if (path.startsWith("/v/")) {
                 int end = path.indexOf('/', 3);
-                String token = end > 0 ? path.substring(3, end) : path.substring(3);
+                token = end > 0 ? path.substring(3, end) : path.substring(3);
                 target = tokens.get(token);
             }
             if (target == null) {
@@ -192,7 +227,7 @@ public final class StreamProxy {
             if (target.url.regionMatches(true, 0, "smb://", 0, 6)) {
                 serve(s.getOutputStream(), target, rangeHeader, head);
             } else {
-                relayHttp(s.getOutputStream(), target, rangeHeader, head);
+                relayHttp(s.getOutputStream(), token, target, rangeHeader, head);
             }
         } catch (SocketException e) {
             // Player closed the connection (seek or stop): normal.
@@ -262,8 +297,8 @@ public final class StreamProxy {
         }
     }
 
-    /** Relays an http(s) or AList stream, passing the player's Range header through. */
-    private void relayHttp(OutputStream out, Target target, String range, boolean head) throws IOException {
+    /** Relays an http(s) or AList stream, passing the player's Range header through (or accelerated, see class doc). */
+    private void relayHttp(OutputStream out, String token, final Target target, String range, boolean head) throws IOException {
         Context c = appContext;
         if (c == null) {
             send(out, "503 Service Unavailable");
@@ -275,6 +310,17 @@ public final class StreamProxy {
             // Resolve the /d/ link once per file, not for every Range request (AList and cloud drives rate-limit).
             if (target.resolved == null) target.resolved = AListSource.get().playUrl(target.url);
             upstream = target.resolved;
+        }
+        int threads = Features.accelThreadCount(c);
+        if (threads > 0 && MultiRangeFetcher.eligible(upstream)) {
+            MultiRangeFetcher.Refresh refresh = !alist ? null : new MultiRangeFetcher.Refresh() {
+                @Override public String renew() throws IOException {
+                    String fresh = AListSource.get().playUrl(target.url);
+                    target.resolved = fresh;
+                    return fresh;
+                }
+            };
+            if (accel(c).serve(out, token, target.url, upstream, target.headers, range, head, contentType(target.url), threads, refresh)) return;
         }
         okhttp3.Response r = HttpClients.get(c).newCall(upstreamRequest(upstream, target, range)).execute();
         if (alist && (r.code() == 401 || r.code() == 403)) {

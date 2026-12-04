@@ -231,4 +231,17 @@
     <string name="input_filled_saved">Filled in from the phone and saved</string>
     <string name="input_filled">Filled in from the phone</string>
     <string name="input_no_focus">Move the cursor to a text field first</string>
+    <string name="accel_title">Multi-threaded playback acceleration</string>
+    <string name="accel_switch">Multi-threaded download acceleration</string>
+    <string name="accel_switch_note">Fetches online videos (AList and phone links) over several connections at once, like a download manager.</string>
+    <string name="accel_threads">Concurrent threads</string>
+    <string name="accel_threads_value">%1$d threads</string>
+    <string name="accel_fewer">Fewer threads</string>
+    <string name="accel_more">More threads</string>
+    <string name="accel_presets">Presets</string>
+    <string name="accel_minus" translatable="false">−</string>
+    <string name="accel_plus" translatable="false">+</string>
+    <string name="accel_preset_selected" translatable="false">✓ %1$s</string>
+    <string name="accel_plan">%1$s chunks · %2$d connections · read-ahead up to %3$d MB</string>
+    <string name="accel_note">Only applies to online HTTP/HTTPS direct links (SMB is skipped automatically). Too many threads can load the server or trigger rate limiting, so adjust as needed.</string>
 </resources>
